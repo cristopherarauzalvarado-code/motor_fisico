@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://sprites enemigos/4 ROT.png" type="Texture" id=1]
+[ext_resource path="res://sprites enemigos/1 ROT.png" type="Texture" id=2]
+[ext_resource path="res://sprites enemigos/3 ROT.png" type="Texture" id=3]
+[ext_resource path="res://sprites enemigos/2 ROT.png" type="Texture" id=4]
+[ext_resource path="res://scriptDelEnemigo.gd" type="Script" id=5]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 4 ), ExtResource( 3 ), ExtResource( 1 ) ],
+"loop": true,
+"name": "flotar",
+"speed": 4.0
+} ]
+
+[sub_resource type="CapsuleShape2D" id=2]
+radius = 22.546
+
+[node name="enemigo1" type="PathFollow2D"]
+position = Vector2( 150.886, 84.0969 )
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="Sprite" type="Sprite" parent="Area2D"]
+visible = false
+scale = Vector2( 0.2, 0.2 )
+texture = ExtResource( 2 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="Area2D"]
+scale = Vector2( 0.2, 0.2 )
+frames = SubResource( 1 )
+animation = "flotar"
+frame = 2
+playing = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource( 2 )
+one_way_collision_margin = 0.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]
